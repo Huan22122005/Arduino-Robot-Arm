@@ -1,0 +1,51 @@
+COPYRIGHT AND LICENSING NOTICE
+==============================
+
+1. ORIGINAL PROJECT ATTRIBUTION & THIRD-PARTY RIGHTS
+----------------------------------------------------
+This repository is a faithful technical reproduction and Vietnamese documentation project based on:
+
+  Title:  DIY Arduino Robot Arm with Smartphone Control
+  Author: Dejan Nedelkovski (HowToMechatronics)
+  URL:    https://howtomechatronics.com/projects/diy-arduino-robot-arm-with-smartphone-control/
+  3D CAD: https://cults3d.com/en/3d-model/various/arduino-based-robot-arm-howtomechatronics
+
+All rights to the original article text, original photographs/diagrams (`09_Images/original/`),
+original Arduino sketch (`02_Arduino/Original_Code/`), original 3D CAD/STL files (if placed in
+`07_3D_Models/Original_Source/`), and original MIT App Inventor files (if placed in
+`03_Android_App/Original/`) remain the exclusive property of Dejan Nedelkovski / HowToMechatronics
+and are subject to their respective terms of use and licenses.
+
+This repository is maintained as PRIVATE for personal study, engineering analysis, and non-commercial
+educational reproduction. Do NOT redistribute gated/paid CAD or application files publicly without
+explicit written permission from the original author.
+
+2. REPOSITORY ORIGINAL CONTRIBUTIONS
+------------------------------------
+Original engineering scripts, validation tooling, circuit analysis, BOM structure, and supplementary
+Vietnamese technical notes created specifically for this repository (excluding direct translations or
+copies of HowToMechatronics copyrighted assets) are licensed under the MIT License below, unless
+otherwise noted by the repository owner.
+
+MIT License
+
+Copyright (c) 2026 Huan22122005
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice, the original project attribution notice, and this
+permission notice shall be included in all copies or substantial portions of
+the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
