@@ -22,7 +22,7 @@ Repository được triển khai theo 7 giai đoạn kiểm soát chất lượn
 | Giai đoạn | Nội dung | Trạng thái |
 |---|---|---|
 | **PHASE 1** | Nghiên cứu nguồn gốc, thu thập tài nguyên & phân tích khả năng tái tạo | **Hoàn tất phần truy cập mở (`PARTIAL` – chờ tệp CAD/App bị khóa)** |
-| **PHASE 2** | Việt hóa toàn bộ tài liệu hướng dẫn theo từng chương | `NOT_STARTED` (Sẵn sàng triển khai) |
+| **PHASE 2** | Việt hóa toàn bộ tài liệu hướng dẫn theo từng chương | **`VERIFIED` (7 chương + ghi chú kỹ thuật tách biệt)** |
 | **PHASE 3** | Mã nguồn Arduino (`Original_Code` + `Documented_Code`) | `PARTIAL` (`Original_Code` đã kiểm chứng biên dịch) |
 | **PHASE 4** | Dựng mô hình CAD tham số & lắp ráp trên FreeCAD | `BLOCKED` (Chờ tệp STEP/STL gốc từ Cults3D) |
 | **PHASE 5** | Bản vẽ kỹ thuật 2D (`PDF`/`DXF`) & Hồ sơ in 3D (`STL`/`3MF`) | `BLOCKED` (Phụ thuộc PHASE 4) |
@@ -90,7 +90,7 @@ Arduino-Robot-Arm/
 3. **Trục 4, 5 & Cụm kẹp (Wrist Roll, Wrist Pitch & Gripper):** Lắp 3 servo SG90 cho cổ tay xoay, cổ tay gập và tay kẹp; lắp cơ cấu bánh răng (`gear1`, `gear2`), 4 thanh liên kết (`grip link 1`) và 2 má kẹp (`Gripper 1`) trên `Gripper base` bằng bulông và đai ốc **M4**.
 4. **Đấu nối điện:** Cấp nguồn **5 V DC ngoài** cho toàn bộ 6 servo, nối chung `GND` với Arduino UNO; đấu dây tín hiệu servo vào `D5..D10`; đấu HC-05 vào `D3` (RX) và `D4` (TX qua cầu chia áp `1 kΩ / 2 kΩ`).
 
-*(Tài liệu lắp ráp Việt hóa đầy đủ xem tại **PHASE 2**; sơ đồ điện chi tiết & BOM xem tại **PHASE 6**.)*
+*(Xem toàn bộ hướng dẫn Việt hóa kèm hình ảnh từng bước tại [`01_Documentation/04_Lap_Rap.md`](01_Documentation/04_Lap_Rap.md) và [`01_Documentation/05_So_Do_Mach_Dien.md`](01_Documentation/05_So_Do_Mach_Dien.md); BOM và tính dòng chi tiết xem tại **PHASE 6**.)*
 
 ---
 
@@ -108,6 +108,14 @@ Arduino-Robot-Arm/
 
 ## 7. Liên kết tài liệu nội bộ
 
+- **Tài liệu hướng dẫn Việt hóa (7 chương):** [`01_Documentation/README.md`](01_Documentation/README.md)
+  - [Chương 1 – Lời mở đầu & Tổng quan](01_Documentation/01_Tong_Quan.md)
+  - [Chương 2 – Mô hình 3D Cánh tay Robot Arduino](01_Documentation/02_Mo_Hinh_3D.md)
+  - [Chương 3 – In 3D Cánh tay Robot](01_Documentation/03_In_3D.md)
+  - [Chương 4 – Lắp ráp Cánh tay Robot](01_Documentation/04_Lap_Rap.md)
+  - [Chương 5 – Sơ đồ Mạch điện](01_Documentation/05_So_Do_Mach_Dien.md)
+  - [Chương 6 – Mã nguồn Arduino (Phần đầu)](01_Documentation/06_Ma_Nguon_Arduino.md)
+  - [Chương 7 – Ứng dụng Android & Mã nguồn Hoàn chỉnh](01_Documentation/07_Ung_Dung_Android_Va_Ma_Nguon_Hoan_Chinh.md)
 - [Kiểm kê tài nguyên nguồn (`SOURCE_INVENTORY.md`)](01_Documentation/00_Source_Research/SOURCE_INVENTORY.md)
 - [Phân tích khả năng tái tạo & lỗ hổng dữ liệu (`REPRODUCIBILITY_ANALYSIS.md`)](01_Documentation/00_Source_Research/REPRODUCIBILITY_ANALYSIS.md)
 - [Kế hoạch thực hiện 7 giai đoạn (`PROJECT_PLAN.md`)](01_Documentation/PROJECT_PLAN.md)

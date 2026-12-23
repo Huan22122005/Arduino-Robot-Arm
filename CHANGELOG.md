@@ -4,6 +4,22 @@ Mọi thay đổi qua từng giai đoạn (PHASE 1 → PHASE 7) và mọi khác 
 
 ---
 
+## [0.2.0] - 2026-12-23 — PHASE 2: Vietnamese Documentation
+
+### Added
+- Dịch sát nghĩa 100% toàn bộ nội dung bài viết gốc sang tiếng Việt thành 7 tệp chương độc lập tại `01_Documentation/`:
+  - `01_Tong_Quan.md` (Lời mở đầu, Mục lục gốc, Video YouTube gốc `_B3gWd3A_SI`, Tổng quan)
+  - `02_Mo_Hinh_3D.md` (Thiết kế SolidWorks 5 DOF, phân bổ 3×MG996R + 3×SG90, liên kết Cults3D)
+  - `03_In_3D.md` (Quá trình in Creality CR-10 & kiểm kê 14 chi tiết nhựa in 3D)
+  - `04_Lap_Rap.md` (Lắp ráp đế, khớp vai, dây chun trợ lực, tay kẹp bulông M4 & căn góc servo)
+  - `05_So_Do_Mach_Dien.md` (Sơ đồ mạch gốc, bảng chân chi tiết, cầu chia áp 1kΩ/2kΩ, liên kết linh kiện)
+  - `06_Ma_Nguon_Arduino.md` (Khai báo thư viện, biến, `setup()`, đọc `Bluetooth.readString()`)
+  - `07_Ung_Dung_Android_Va_Ma_Nguon_Hoan_Chinh.md` (MIT App Inventor UI & Blocks, giải thích phần code còn lại & toàn văn 314 dòng code gốc)
+- Tạo mục lục điều hướng tài liệu tại `01_Documentation/README.md`, tách biệt cứng `PHẦN I` (bản dịch gốc không chỉnh sửa) và `PHẦN II` (ghi chú kỹ thuật bổ sung).
+- Cập nhật `README.md` và `10_Validation/VALIDATION_REPORT.md` (trạng thái `PHASE 2` và `V-06` chuyển sang `VERIFIED` sau khi chạy kiểm định tự động).
+
+---
+
 ## [0.1.0] - 2026-12-23 — PHASE 1: Research and Resource Collection
 
 ### Added
