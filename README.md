@@ -23,7 +23,7 @@ Repository được triển khai theo 7 giai đoạn kiểm soát chất lượn
 |---|---|---|
 | **PHASE 1** | Nghiên cứu nguồn gốc, thu thập tài nguyên & phân tích khả năng tái tạo | **Hoàn tất phần truy cập mở (`PARTIAL` – chờ tệp CAD/App bị khóa)** |
 | **PHASE 2** | Việt hóa toàn bộ tài liệu hướng dẫn theo từng chương | **`VERIFIED` (7 chương + ghi chú kỹ thuật tách biệt)** |
-| **PHASE 3** | Mã nguồn Arduino (`Original_Code` + `Documented_Code`) | `PARTIAL` (`Original_Code` đã kiểm chứng biên dịch) |
+| **PHASE 3** | Mã nguồn Arduino (`Original_Code` + `Documented_Code`) | **`VERIFIED` (Biên dịch + Kiểm thử tương đương hành vi 249/249 sự kiện + Kiểm tra 7 nhóm lỗi)** |
 | **PHASE 4** | Dựng mô hình CAD tham số & lắp ráp trên FreeCAD | `BLOCKED` (Chờ tệp STEP/STL gốc từ Cults3D) |
 | **PHASE 5** | Bản vẽ kỹ thuật 2D (`PDF`/`DXF`) & Hồ sơ in 3D (`STL`/`3MF`) | `BLOCKED` (Phụ thuộc PHASE 4) |
 | **PHASE 6** | Sơ đồ điện, tính toán công suất nguồn & Danh mục linh kiện (`BOM`) | `NOT_STARTED` (Sẵn sàng triển khai) |
@@ -64,22 +64,22 @@ Arduino-Robot-Arm/
 ├── 07_3D_Models/              # Tệp CAD/STEP/STL gốc (Original_Source/) và tệp STEP xuất chuẩn
 ├── 08_Manufacturing/          # Tệp STL/3MF in 3D đã kiểm tra hình học & hướng dẫn thông số in/lắp ráp
 ├── 09_Images/                 # 14 hình ảnh gốc từ bài viết (original/ + SHA256SUMS) và hình minh họa kỹ thuật
-└── 10_Validation/             # Báo cáo kiểm định chất lượng (VALIDATION_REPORT.md)
+└── 10_Validation/             # Báo cáo kiểm định chất lượng (VALIDATION_REPORT.md) & bộ test C++
 ```
 
 ---
 
-## 4. Hướng dẫn cài đặt phần mềm & nạp mã nguồn (Bản gốc)
+## 4. Hướng dẫn cài đặt phần mềm & nạp mã nguồn
 
 1. **Chuẩn bị phần mềm:** Arduino IDE (1.8.x / 2.x) hoặc `arduino-cli` kèm core `arduino:avr` và thư viện chuẩn `Servo` + `SoftwareSerial`.
-2. **Mở chương trình gốc:** [`02_Arduino/Original_Code/Arduino_Robot_Arm_Original/Arduino_Robot_Arm_Original.ino`](02_Arduino/Original_Code/Arduino_Robot_Arm_Original/Arduino_Robot_Arm_Original.ino).
+2. **Chọn một trong hai phiên bản tương đương hành vi 100%:**
+   - **Bản A – Nguyên bản tác giả:** [`02_Arduino/Original_Code/Arduino_Robot_Arm_Original/Arduino_Robot_Arm_Original.ino`](02_Arduino/Original_Code/Arduino_Robot_Arm_Original/Arduino_Robot_Arm_Original.ino)
+   - **Bản B – Tài liệu hóa tiếng Việt & chia module:** [`02_Arduino/Documented_Code/Arduino_Robot_Arm_Documented/Arduino_Robot_Arm_Documented.ino`](02_Arduino/Documented_Code/Arduino_Robot_Arm_Documented/Arduino_Robot_Arm_Documented.ino)
 3. **Biên dịch bằng dòng lệnh (tùy chọn):**
    ```bash
-   arduino-cli compile --fqbn arduino:avr:uno 02_Arduino/Original_Code/Arduino_Robot_Arm_Original
+   arduino-cli compile --fqbn arduino:avr:uno --warnings all 02_Arduino/Documented_Code/Arduino_Robot_Arm_Documented
    ```
-4. **Kiểm tra tốc độ baud HC-05:** Mã nguồn gốc khởi tạo `Bluetooth.begin(38400)`. Cần đảm bảo module HC-05 của bạn đang cấu hình chế độ truyền dữ liệu (Communication Mode) ở `38400` baud.
-
-*(Hướng dẫn biên dịch chi tiết và phiên bản `Documented_Code` sẽ được bổ sung tại **PHASE 3**.)*
+4. **An toàn nguồn & Cấu hình HC-05 (`38400` baud):** Ngắt nguồn ngoài 5V trước khi cắm USB nạp code, và đồng bộ HC-05 bằng lệnh `AT+UART=38400,0,0` nếu module mặc định ở `9600` baud. Xem đầy đủ tại [`02_Arduino/BUILD_AND_UPLOAD_GUIDE.md`](02_Arduino/BUILD_AND_UPLOAD_GUIDE.md).
 
 ---
 
@@ -100,7 +100,7 @@ Arduino-Robot-Arm/
 2. Mở ứng dụng **Arduino Robot Arm Control** trên điện thoại Android, nhấn **Connect** và chọn module **HC-05** đã ghép đôi.
 3. **Chế độ thủ công:** Kéo 6 thanh trượt (`Waist`, `Shoulder`, `Elbow`, `Wrist Roll`, `Wrist Pitch`, `Grip`) để di chuyển từng khớp.
 4. **Chế độ tự động:**
-   - Nhấn **SAVE** sau mỗi tư thế để ghi bước vào bộ nhớ.
+   - Nhấn **SAVE** sau mỗi tư thế để ghi bước vào bộ nhớ (lưu ít nhất **2 bước** và tối đa **50 bước**).
    - Nhấn **RUN** để cánh tay lặp lại chuỗi bước đã lưu; điều chỉnh tốc độ chuyển động bằng thanh trượt **Speed**.
    - Nhấn **PAUSE** (nút RUN đổi tên khi đang chạy) để tạm dừng, nhấn **RUN** để tiếp tục, hoặc nhấn **RESET** để xóa toàn bộ các bước đã lưu.
 
@@ -116,10 +116,15 @@ Arduino-Robot-Arm/
   - [Chương 5 – Sơ đồ Mạch điện](01_Documentation/05_So_Do_Mach_Dien.md)
   - [Chương 6 – Mã nguồn Arduino (Phần đầu)](01_Documentation/06_Ma_Nguon_Arduino.md)
   - [Chương 7 – Ứng dụng Android & Mã nguồn Hoàn chỉnh](01_Documentation/07_Ung_Dung_Android_Va_Ma_Nguon_Hoan_Chinh.md)
+- **Mã nguồn Arduino & Giao thức (`02_Arduino/`):** [`02_Arduino/README.md`](02_Arduino/README.md)
+  - [Bản A – Mã nguồn nguyên bản (`Original_Code`)](02_Arduino/Original_Code/README.md)
+  - [Bản B – Mã nguồn tài liệu hóa tiếng Việt (`Documented_Code`)](02_Arduino/Documented_Code/README.md)
+  - [Đặc tả Giao thức Bluetooth (`BLUETOOTH_PROTOCOL.md`)](02_Arduino/BLUETOOTH_PROTOCOL.md)
+  - [Hướng dẫn Biên dịch, Nạp & Cấu hình HC-05 (`BUILD_AND_UPLOAD_GUIDE.md`)](02_Arduino/BUILD_AND_UPLOAD_GUIDE.md)
+  - [Báo cáo Kiểm tra 7 Hạng mục Kỹ thuật (`CODE_AUDIT_AND_ISSUES.md`)](02_Arduino/CODE_AUDIT_AND_ISSUES.md)
 - [Kiểm kê tài nguyên nguồn (`SOURCE_INVENTORY.md`)](01_Documentation/00_Source_Research/SOURCE_INVENTORY.md)
 - [Phân tích khả năng tái tạo & lỗ hổng dữ liệu (`REPRODUCIBILITY_ANALYSIS.md`)](01_Documentation/00_Source_Research/REPRODUCIBILITY_ANALYSIS.md)
 - [Kế hoạch thực hiện 7 giai đoạn (`PROJECT_PLAN.md`)](01_Documentation/PROJECT_PLAN.md)
-- [Mã nguồn Arduino nguyên bản (`Original_Code`)](02_Arduino/Original_Code/README.md)
 - [Đặc tả giao thức Android App (`03_Android_App`)](03_Android_App/README.md)
 - [Danh mục hình ảnh gốc (`09_Images`)](09_Images/README.md)
 - [Báo cáo kiểm định chất lượng (`VALIDATION_REPORT.md`)](10_Validation/VALIDATION_REPORT.md)

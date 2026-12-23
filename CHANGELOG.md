@@ -4,6 +4,17 @@ Mọi thay đổi qua từng giai đoạn (PHASE 1 → PHASE 7) và mọi khác 
 
 ---
 
+## [0.3.0] - 2026-12-23 — PHASE 3: Arduino Code
+
+### Added
+- Xây dựng phiên bản `02_Arduino/Documented_Code/Arduino_Robot_Arm_Documented/` chia làm 4 tệp module chuẩn Arduino (`Arduino_Robot_Arm_Documented.ino`, `RobotArmConfig.h`, `RobotArmController.h`, `RobotArmController.cpp`), bổ sung chú thích tiếng Việt Doxygen đầy đủ cho từng hàm/hằng số/biến và bảo toàn 100% hành vi thời gian thực của `Original_Code` (giảm dung lượng Flash trên UNO từ `8 472 B` xuống `7 568 B`).
+- Xây dựng bộ kiểm thử mô phỏng C++ tự động trên host `10_Validation/tests/test_arduino_phase3.cpp` (kèm mock `Arduino.h`, `Servo.h`, `SoftwareSerial.h`), chứng minh tương đương hành vi bit-for-bit (249/249 sự kiện phần cứng) giữa `Original_Code` và `Documented_Code`, đồng thời kiểm chứng thực nghiệm các kịch bản biên.
+- Bổ sung tài liệu đặc tả giao thức Bluetooth `02_Arduino/BLUETOOTH_PROTOCOL.md` (định thời `38400 8N1` + `setTimeout(1)`, tập lệnh đầy đủ, sơ đồ máy trạng thái Mermaid).
+- Bổ sung hướng dẫn biên dịch, nạp chương trình, an toàn nguồn 5V ngoài và cấu hình lệnh AT `AT+UART=38400,0,0` cho HC-05 tại `02_Arduino/BUILD_AND_UPLOAD_GUIDE.md`.
+- Bổ sung báo cáo kiểm tra đầy đủ 7 nhóm vấn đề kỹ thuật tại `02_Arduino/CODE_AUDIT_AND_ISSUES.md` (giới hạn góc servo, tràn mảng 50 bước, cắt/dính gói Bluetooth, điều kiện biên `SAVE/RUN/PAUSE/RESET`, tốc độ tay vs tự động, chuyển động tuần tự blocking, xung khởi tạo `attach()`), kèm phụ lục đoạn mã phòng vệ tham khảo tách biệt, không ghi đè `Original_Code`.
+
+---
+
 ## [0.2.0] - 2026-12-23 — PHASE 2: Vietnamese Documentation
 
 ### Added

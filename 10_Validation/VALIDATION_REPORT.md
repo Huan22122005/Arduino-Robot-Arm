@@ -1,7 +1,7 @@
 # VALIDATION REPORT – Báo cáo kiểm định chất lượng
 
 - **Dự án:** `Arduino-Robot-Arm` (Faithful Reproduction – HowToMechatronics)
-- **Cập nhật gần nhất:** 2026-12-23 (Kết thúc **PHASE 2**)
+- **Cập nhật gần nhất:** 2026-12-23 (Kết thúc **PHASE 3**)
 
 ## Quy ước trạng thái kiểm định
 
@@ -10,7 +10,7 @@
 | `VERIFIED` | Đã hoàn thành **và** đã kiểm tra độc lập bằng công cụ/đối chiếu nguồn gốc (có bằng chứng kiểm chứng). |
 | `PARTIAL` | Đã thực hiện một phần hoặc đã tạo nhưng chưa kiểm chứng đầy đủ (ví dụ: chưa đo trên phần cứng thật). |
 | `BLOCKED` | Bị chặn do thiếu dữ liệu/tài nguyên gốc chưa thể truy cập hợp pháp từ môi trường hiện tại. |
-| `NOT_STARTED` | Thuộc các giai đoạn tiếp theo (PHASE 3 → PHASE 7), chưa bắt đầu triển khai. |
+| `NOT_STARTED` | Thuộc các giai đoạn tiếp theo (PHASE 4 → PHASE 7), chưa bắt đầu triển khai. |
 
 ---
 
@@ -20,7 +20,7 @@
 |---|---|---|---|
 | **PHASE 1** | Research and Resource Collection | `PARTIAL` | Toàn văn bài viết, 14 ảnh gốc và code Arduino gốc đã `VERIFIED`; tệp CAD/STL (Cults3D) và `.aia` (HowToMechatronics) đang `BLOCKED` bởi cổng quyền truy cập. |
 | **PHASE 2** | Vietnamese Documentation | `VERIFIED` | Hoàn tất 7 tệp chương + mục lục `01_Documentation/README.md`; kiểm định tự động khớp 14/14 ảnh đúng thứ tự, 9/9 khối code trùng từng ký tự, 22/22 URL gốc + video YouTube, tách cứng `PHẦN I` (bản dịch) và `PHẦN II` (ghi chú kỹ thuật). |
-| **PHASE 3** | Arduino Code (`Original` + `Documented`) | `PARTIAL` | `Original_Code` đã thu thập & biên dịch thử thành công (`VERIFIED`); `Documented_Code` là `NOT_STARTED` (sẽ làm ở PHASE 3). |
+| **PHASE 3** | Arduino Code (`Original` + `Documented`) | `VERIFIED` | Khóa SHA-256 `Original_Code` bất biến; `Documented_Code` (4 tệp module) biên dịch `arduino-cli --warnings all` 0 warning (UNO 7568 B Flash / 856 B RAM); kiểm thử C++ [`test_arduino_phase3.cpp`](tests/test_arduino_phase3.cpp) khớp 249/249 sự kiện phần cứng bit-for-bit; hoàn tất đặc tả giao thức, hướng dẫn nạp/AT HC-05 và báo cáo kiểm tra 7 nhóm vấn đề. *(Lưu ý: Thử nghiệm chạy thực tế trên phần cứng vật lý vẫn ghi nhận ở OPEN-03/04).* |
 | **PHASE 4** | FreeCAD Modeling | `BLOCKED` | Chờ gói tệp `Robotic Arm 3D Model.STEP` / 10 tệp STL gốc từ người dùng. Không phỏng đoán kích thước từ ảnh. |
 | **PHASE 5** | 2D Drawings and 3D Printing | `BLOCKED` | Phụ thuộc trực tiếp vào mô hình CAD thực tế từ PHASE 4. |
 | **PHASE 6** | Electrical Documentation and BOM | `NOT_STARTED` | Đã xác nhận sơ đồ chân & linh kiện chính ở PHASE 1; sẽ lập `BOM.csv`, `BOM.xlsx`, sơ đồ vector và tính dòng nguồn ở PHASE 6. |
@@ -38,7 +38,7 @@
 | V-04 | Thu thập tệp MIT App Inventor (`.aia` / `.apk`) | `BLOCKED` | Endpoint `?wpdmdl=4911` trả về `"— You are not allowed to download —"` (yêu cầu tài khoản thành viên). Giao thức lệnh Bluetooth đã được trích xuất đầy đủ từ 4 ảnh chụp Blocks & Designer (`PARTIAL`). |
 | V-05 | Thu thập mô hình 3D STEP & 10 tệp STL gốc | `BLOCKED` | Trang Cults3D trả về HTTP 403 Cloudflare anti-bot challenge; endpoint STEP cũ trên HowToMechatronics (`?wpdmdl=4985`) khóa quyền tải. Tuân thủ quy tắc không vượt rào anti-bot/paywall. |
 | V-06 | Tài liệu hướng dẫn Việt hóa từng chương (`01_Documentation/`) | `VERIFIED` | Tạo 7 chương riêng (`01_Tong_Quan.md` .. `07_Ung_Dung_Android_Va_Ma_Nguon_Hoan_Chinh.md`) + `01_Documentation/README.md`. Đã chạy script kiểm định đối chiếu DOM HTML gốc: đủ 14/14 ảnh, 9/9 khối code khớp byte-for-byte, 22/22 URL tham khảo gốc, 0 liên kết hỏng. |
-| V-07 | Mã nguồn chú thích tiếng Việt & kiểm tra lỗi (`Documented_Code`) | `NOT_STARTED` | Đã lập danh sách 10 phát hiện kỹ thuật sơ bộ (K1..K10); triển khai chi tiết tại PHASE 3. |
+| V-07 | Mã nguồn chú thích tiếng Việt, giao thức & kiểm tra 7 nhóm lỗi (`Documented_Code`) | `VERIFIED` | Biên dịch `arduino:avr:uno` & `mega` thành công (0 cảnh báo từ sketch) với `arduino-cli`; kiểm thử tự động `g++ -std=c++17` (`10_Validation/tests/test_arduino_phase3.cpp`) PASS cả 5 bộ test (tương đương hành vi 249/249 sự kiện + 4 kịch bản biên); hoàn thiện `BLUETOOTH_PROTOCOL.md`, `BUILD_AND_UPLOAD_GUIDE.md` và `CODE_AUDIT_AND_ISSUES.md`. |
 | V-08 | Mô hình FreeCAD tham số (`.FCStd`) & lắp ráp | `BLOCKED` | Chờ V-05. |
 | V-09 | Xuất tệp trung gian `STEP` từ FreeCAD | `BLOCKED` | Chờ V-08. |
 | V-10 | Bản vẽ kỹ thuật 2D (`PDF`, `DXF`) chi tiết & cụm lắp | `BLOCKED` | Chờ V-08. |
