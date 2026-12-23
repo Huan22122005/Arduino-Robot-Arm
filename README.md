@@ -26,7 +26,7 @@ Repository được triển khai theo 7 giai đoạn kiểm soát chất lượn
 | **PHASE 3** | Mã nguồn Arduino (`Original_Code` + `Documented_Code`) | **`VERIFIED` (Biên dịch + Kiểm thử tương đương hành vi 249/249 sự kiện + Kiểm tra 7 nhóm lỗi)** |
 | **PHASE 4** | Dựng mô hình CAD tham số & lắp ráp trên FreeCAD | `BLOCKED` (Chờ tệp STEP/STL gốc từ Cults3D) |
 | **PHASE 5** | Bản vẽ kỹ thuật 2D (`PDF`/`DXF`) & Hồ sơ in 3D (`STL`/`3MF`) | `BLOCKED` (Phụ thuộc PHASE 4) |
-| **PHASE 6** | Sơ đồ điện, tính toán công suất nguồn & Danh mục linh kiện (`BOM`) | `NOT_STARTED` (Sẵn sàng triển khai) |
+| **PHASE 6** | Sơ đồ điện, tính toán công suất nguồn & Danh mục linh kiện (`BOM`) | **`VERIFIED` phần Điện & Nguồn (`PARTIAL` chiều dài vít M4 chờ STEP)** |
 | **PHASE 7** | Kiểm định tổng thể & hoàn thiện repository | `PARTIAL` |
 
 ---
@@ -40,11 +40,11 @@ Repository được triển khai theo 7 giai đoạn kiểm soát chất lượn
 | **Phân bổ servo & chân Arduino** | `D5`: Waist (MG996R, góc đầu `90°`)<br>`D6`: Shoulder (MG996R, góc đầu `150°`)<br>`D7`: Elbow (MG996R, góc đầu `35°`)<br>`D8`: Wrist Roll (SG90, góc đầu `140°`)<br>`D9`: Wrist Pitch (SG90, góc đầu `85°`)<br>`D10`: Gripper (SG90, góc đầu `80°`) | Xác nhận từ code gốc, sơ đồ mạch & App Inventor Designer `[A]` |
 | **Bộ điều khiển** | **Arduino UNO** (trên sơ đồ đấu nối gốc) | *Lưu ý:* Nếu dùng Arduino Mega, chân `D3` không hỗ trợ `SoftwareSerial` RX |
 | **Giao tiếp không dây** | Module Bluetooth **HC-05** (`D3` = Arduino RX, `D4` = Arduino TX qua cầu chia áp `1 kΩ / 2 kΩ`, tốc độ `38400` baud) | Xác nhận từ code & sơ đồ gốc `[A]` |
-| **Nguồn cấp động lực** | Nguồn DC **5 V ngoài độc lập** (chung `GND` với Arduino; **không** cấp nguồn 6 servo từ chân 5V của Arduino) | Bài gốc ghi tối thiểu 2 A; phân tích tải thực tế xem tại PHASE 6 |
+| **Nguồn cấp động lực** | Nguồn DC **5 V ngoài độc lập** (chung `GND` với Arduino; **không** cấp nguồn 6 servo từ chân 5V của Arduino) | Bài gốc ghi `>= 2 A` `[A]`; phân tích tải thực khuyến nghị **`5V 5A–6A`** ([`POWER_SUPPLY_ANALYSIS.md`](04_Electronics/POWER_SUPPLY_ANALYSIS.md)) |
 | **Chi tiết in 3D** | **14 chi tiết nhựa** in từ **10 tệp STL** + trợ lực khớp vai bằng dây chun/lò xo + bulông/đai ốc **M4** cho cụm kẹp | Xác nhận từ `Arduino-Robot-Arm-Parts.jpg` & bài viết `[A]` |
 | **Bộ nhớ chương trình bước** | Tối đa **50 bước** (`servo01SP[50]` .. `servo06SP[50]`) trong SRAM | Xác nhận từ code gốc `[A]` |
 
-![Sơ đồ mạch nguyên lý gốc](09_Images/original/Arduino-Robot-Arm-Schematic-Circuit-Diagram.png)
+![Sơ đồ đấu nối dây thực tế](09_Images/generated/Wiring_Diagram.png)
 
 ---
 
@@ -58,12 +58,12 @@ Arduino-Robot-Arm/
 ├── 01_Documentation/          # Hồ sơ nghiên cứu nguồn (00_Source_Research/), kế hoạch & bản dịch tiếng Việt
 ├── 02_Arduino/                # Original_Code/ (nguyên bản 100%) & Documented_Code/ (chú thích tiếng Việt)
 ├── 03_Android_App/            # Đặc tả ứng dụng MIT App Inventor, giao thức Bluetooth & khu vực đặt file .aia
-├── 04_Electronics/            # Sơ đồ nguyên lý, sơ đồ đấu nối, phân tích nguồn & BOM (BOM.csv, BOM.xlsx)
+├── 04_Electronics/            # Sơ đồ nguyên lý/đấu nối (SVG/PDF), phân tích nguồn 5V & BOM (BOM.csv, BOM.xlsx)
 ├── 05_FreeCAD/                # Mô hình CAD tham số (.FCStd) và macro dựng hình (PHASE 4)
 ├── 06_2D_Drawings/            # Bản vẽ chế tạo chi tiết & bản vẽ lắp xuất PDF/DXF (PHASE 5)
 ├── 07_3D_Models/              # Tệp CAD/STEP/STL gốc (Original_Source/) và tệp STEP xuất chuẩn
 ├── 08_Manufacturing/          # Tệp STL/3MF in 3D đã kiểm tra hình học & hướng dẫn thông số in/lắp ráp
-├── 09_Images/                 # 14 hình ảnh gốc từ bài viết (original/ + SHA256SUMS) và hình minh họa kỹ thuật
+├── 09_Images/                 # 14 hình ảnh gốc (original/) & bản vẽ kết xuất độ phân giải cao (generated/)
 └── 10_Validation/             # Báo cáo kiểm định chất lượng (VALIDATION_REPORT.md) & bộ test C++
 ```
 
@@ -90,7 +90,7 @@ Arduino-Robot-Arm/
 3. **Trục 4, 5 & Cụm kẹp (Wrist Roll, Wrist Pitch & Gripper):** Lắp 3 servo SG90 cho cổ tay xoay, cổ tay gập và tay kẹp; lắp cơ cấu bánh răng (`gear1`, `gear2`), 4 thanh liên kết (`grip link 1`) và 2 má kẹp (`Gripper 1`) trên `Gripper base` bằng bulông và đai ốc **M4**.
 4. **Đấu nối điện:** Cấp nguồn **5 V DC ngoài** cho toàn bộ 6 servo, nối chung `GND` với Arduino UNO; đấu dây tín hiệu servo vào `D5..D10`; đấu HC-05 vào `D3` (RX) và `D4` (TX qua cầu chia áp `1 kΩ / 2 kΩ`).
 
-*(Xem toàn bộ hướng dẫn Việt hóa kèm hình ảnh từng bước tại [`01_Documentation/04_Lap_Rap.md`](01_Documentation/04_Lap_Rap.md) và [`01_Documentation/05_So_Do_Mach_Dien.md`](01_Documentation/05_So_Do_Mach_Dien.md); BOM và tính dòng chi tiết xem tại **PHASE 6**.)*
+*(Xem chi tiết tại [`01_Documentation/04_Lap_Rap.md`](01_Documentation/04_Lap_Rap.md), [`04_Electronics/WIRING_AND_PINOUT.md`](04_Electronics/WIRING_AND_PINOUT.md) và [`04_Electronics/POWER_SUPPLY_ANALYSIS.md`](04_Electronics/POWER_SUPPLY_ANALYSIS.md)).*
 
 ---
 
@@ -122,11 +122,16 @@ Arduino-Robot-Arm/
   - [Đặc tả Giao thức Bluetooth (`BLUETOOTH_PROTOCOL.md`)](02_Arduino/BLUETOOTH_PROTOCOL.md)
   - [Hướng dẫn Biên dịch, Nạp & Cấu hình HC-05 (`BUILD_AND_UPLOAD_GUIDE.md`)](02_Arduino/BUILD_AND_UPLOAD_GUIDE.md)
   - [Báo cáo Kiểm tra 7 Hạng mục Kỹ thuật (`CODE_AUDIT_AND_ISSUES.md`)](02_Arduino/CODE_AUDIT_AND_ISSUES.md)
+- **Hồ sơ Điện tử & Danh mục Linh kiện (`04_Electronics/`):** [`04_Electronics/README.md`](04_Electronics/README.md)
+  - [Danh mục Linh kiện Excel (`BOM.xlsx`)](04_Electronics/BOM.xlsx) & [CSV (`BOM.csv`)](04_Electronics/BOM.csv)
+  - [Sơ đồ Nguyên lý (`Schematic_Diagram.pdf`)](04_Electronics/Schematic_Diagram.pdf) & [Sơ đồ Đấu nối (`Wiring_Diagram.pdf`)](04_Electronics/Wiring_Diagram.pdf)
+  - [Đặc tả Đấu nối & Checklist Đo kiểm (`WIRING_AND_PINOUT.md`)](04_Electronics/WIRING_AND_PINOUT.md)
+  - [Phân tích Công suất & Dòng Nguồn 5V (`POWER_SUPPLY_ANALYSIS.md`)](04_Electronics/POWER_SUPPLY_ANALYSIS.md)
 - [Kiểm kê tài nguyên nguồn (`SOURCE_INVENTORY.md`)](01_Documentation/00_Source_Research/SOURCE_INVENTORY.md)
 - [Phân tích khả năng tái tạo & lỗ hổng dữ liệu (`REPRODUCIBILITY_ANALYSIS.md`)](01_Documentation/00_Source_Research/REPRODUCIBILITY_ANALYSIS.md)
 - [Kế hoạch thực hiện 7 giai đoạn (`PROJECT_PLAN.md`)](01_Documentation/PROJECT_PLAN.md)
 - [Đặc tả giao thức Android App (`03_Android_App`)](03_Android_App/README.md)
-- [Danh mục hình ảnh gốc (`09_Images`)](09_Images/README.md)
+- [Danh mục hình ảnh (`09_Images`)](09_Images/README.md)
 - [Báo cáo kiểm định chất lượng (`VALIDATION_REPORT.md`)](10_Validation/VALIDATION_REPORT.md)
 
 ---

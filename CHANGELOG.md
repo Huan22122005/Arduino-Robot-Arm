@@ -4,6 +4,19 @@ Mọi thay đổi qua từng giai đoạn (PHASE 1 → PHASE 7) và mọi khác 
 
 ---
 
+## [0.4.0] - 2026-12-23 — PHASE 6: Electrical Documentation and BOM
+
+### Added
+- Tạo danh mục linh kiện đồng bộ `04_Electronics/BOM.csv` và `04_Electronics/BOM.xlsx` (3 sheet: `1_BOM_Linh_Kien` gồm 14 hạng mục đủ 8 trường bắt buộc + nhãn nguồn dữ liệu `[A]/[D]/[I]/[M]/[?]`; `2_Chi_Tiet_In_3D_14pcs` thống kê 10 tệp STL -> 14 chi tiết nhựa; `3_Phan_Tich_Dong_Nguon_5V` kèm công thức Excel `SUM` tính dòng và công suất 5V) qua script `04_Electronics/scripts/generate_bom.py`.
+- Thiết kế và kết xuất bản vẽ điện vector kỹ thuật `04_Electronics/Schematic_Diagram.svg` (`.pdf`, `.png`) và `04_Electronics/Wiring_Diagram.svg` (`.pdf`, `.png`) qua script `04_Electronics/scripts/generate_diagrams.py`, kiểm tra thị giác trực tiếp không chồng lấp nhãn.
+- Bổ sung đặc tả đấu nối `04_Electronics/WIRING_AND_PINOUT.md` (netlist từng chân, chứng minh cầu chia áp `1kΩ/2kΩ -> 3.33V` & ngưỡng $V_{IH}=3.0V$, bảng màu dây servo các hãng, checklist đo đồng hồ vạn năng 7 bước).
+- Bổ sung báo cáo phân tích nguồn `04_Electronics/POWER_SUPPLY_ANALYSIS.md` định lượng 4 kịch bản dòng (`0.255 A` nghỉ, `0.790 A` quay đơn nhẹ, `3.110 A` nâng tải + kẹp vật, `8.340 A` đỉnh khởi động `setup()`), chứng minh giới hạn của nguồn `5V 2A` và khuyến nghị nguồn ổn áp `5V 5A–6A`.
+
+### Blocked Items Remaining
+- **PHASE 4 (`05_FreeCAD`) & PHASE 5 (`06_2D_Drawings`, `08_Manufacturing`)**: Người dùng xác nhận hiện chưa có tệp CAD/STL gốc từ Cults3D → giữ nguyên trạng thái `BLOCKED`, tuân thủ tuyệt đối nguyên tắc không tự bịa hoặc phỏng đoán kích thước cơ khí từ ảnh.
+
+---
+
 ## [0.3.0] - 2026-12-23 — PHASE 3: Arduino Code
 
 ### Added

@@ -2,7 +2,9 @@
 
 Thư mục này lưu trữ tách biệt:
 - `original/`: **14 hình ảnh gốc** tải trực tiếp từ bài viết của tác giả Dejan (HowToMechatronics), kiểm toàn vẹn bằng [`original/SHA256SUMS`](original/SHA256SUMS).
-- *(Các giai đoạn sau)* Hình vẽ sơ đồ điện vector, ảnh render từ FreeCAD và hình minh họa lắp ráp tạo mới sẽ đặt trong thư mục con riêng (`generated/`) để không trộn lẫn với ảnh gốc.
+- `generated/`: Hình ảnh kỹ thuật kết xuất độ phân giải cao từ bản vẽ vector tạo mới của dự án:
+  - [`generated/Schematic_Diagram.png`](generated/Schematic_Diagram.png) (`1600 × 1120 px`) – Sơ đồ nguyên lý mạch điện xuất từ [`04_Electronics/Schematic_Diagram.svg`](../04_Electronics/Schematic_Diagram.svg).
+  - [`generated/Wiring_Diagram.png`](generated/Wiring_Diagram.png) (`1600 × 1060 px`) – Sơ đồ đấu nối dây thực tế xuất từ [`04_Electronics/Wiring_Diagram.svg`](../04_Electronics/Wiring_Diagram.svg).
 
 ## Danh mục 14 hình ảnh gốc (`original/`)
 
