@@ -71,12 +71,12 @@ arduino-cli upload -p /dev/ttyACM0 --fqbn arduino:avr:uno \
 
 ### Thông số bộ nhớ đã kiểm chứng (`arduino:avr@1.8.8`, `Servo@1.3.0`)
 
-| Phiên bản | Bo mạch (`--fqbn`) | Flash (Program Storage) | SRAM (Global Variables) |
-|---|---|---|---|
-| `Original_Code` | `arduino:avr:uno` | `8 472 / 32 256 B` (`26%`) | `868 / 2 048 B` (`42%`) |
-| `Documented_Code` | `arduino:avr:uno` | `7 568 / 32 256 B` (`23%`) | `856 / 2 048 B` (`41%`) |
+| Phiên bản | Cấu hình | Bo mạch (`--fqbn`) | Flash (Program Storage) | SRAM (Global Variables) |
+|---|---|---|---|---|
+| `Documented_Code` *(Chuẩn Repo)* | **4 DOF / 5 Servo (`D5..D9`)** | `arduino:avr:uno` | **`7 376 / 32 256 B` (`22%`)** | **`749 / 2 048 B` (`36%`)** |
+| `Original_Code` *(Lưu trữ gốc)* | 5 DOF / 6 Servo (`D5..D10`) | `arduino:avr:uno` | `8 472 / 32 256 B` (`26%`) | `868 / 2 048 B` (`42%`) |
 
-*(Bản `Documented_Code` tiết kiệm được 904 byte Flash do gộp các vòng `for` lặp lại của 6 servo thành hàm dùng chung mà vẫn giữ nguyên 100% trình tự lệnh phần cứng).*
+*(Bản chuẩn `Documented_Code` 4 DOF / 5 Servo tiết kiệm được 1 096 byte Flash và 119 byte SRAM trên Arduino UNO).*
 
 ---
 

@@ -1,6 +1,8 @@
-# 02_Arduino – Mã nguồn Vi điều khiển Arduino & Đặc tả Giao thức
+# 02_Arduino – Mã nguồn Vi điều khiển Arduino & Đặc tả Giao thức (Chuẩn 4 DOF / 5 Servo)
 
-Thư mục này chứa toàn bộ mã nguồn điều khiển vi điều khiển Arduino của dự án Cánh tay Robot 5 DOF (6 servo), bao gồm cả phiên bản nguyên tác bất biến và phiên bản tài liệu hóa tiếng Việt chia module, kèm theo tài liệu giao thức Bluetooth, hướng dẫn biên dịch/nạp và báo cáo kiểm tra 7 nhóm vấn đề kỹ thuật.
+Thư mục này chứa toàn bộ mã nguồn điều khiển vi điều khiển Arduino của dự án Cánh tay Robot, bao gồm:
+- **Phiên bản chuẩn triển khai của Repository (`Documented_Code/`):** Cấu hình **4 bậc tự do (4 DOF) + 1 cơ cấu kẹp = 5 động cơ servo** (`3 × MG996R + 2 × SG90`, chân `D5..D9`, lệnh `s1..s5`), chia 4 tệp module chú thích tiếng Việt chi tiết.
+- **Phiên bản lưu trữ lịch sử (`Original_Code/`):** Mã nguồn 6 servo nguyên bản 100% trích từ bài viết gốc của Dejan (HowToMechatronics) để đối chiếu học thuật.
 
 ---
 
@@ -9,14 +11,14 @@ Thư mục này chứa toàn bộ mã nguồn điều khiển vi điều khiển
 ```text
 02_Arduino/
 ├── README.md                        # Tổng quan thư mục mã nguồn Arduino
-├── BLUETOOTH_PROTOCOL.md            # Đặc tả giao thức nối tiếp Bluetooth HC-05 (tập lệnh, định thời, state machine)
+├── BLUETOOTH_PROTOCOL.md            # Đặc tả giao thức Bluetooth HC-05 (lệnh s1..s5, ss, SAVE/RUN/PAUSE/RESET)
 ├── BUILD_AND_UPLOAD_GUIDE.md        # Hướng dẫn biên dịch, nạp code (Arduino IDE & arduino-cli) & cấu hình AT HC-05
 ├── CODE_AUDIT_AND_ISSUES.md         # Báo cáo kiểm tra 7 nhóm vấn đề kỹ thuật & điều kiện biên
-├── Original_Code/                   # [Phiên bản A] Mã nguồn nguyên bản 100% của Dejan (HowToMechatronics)
+├── Original_Code/                   # [Bản A - Lưu trữ đối chiếu] Mã nguồn 6 servo nguyên bản 100% của tác giả
 │   ├── README.md
 │   └── Arduino_Robot_Arm_Original/
 │       └── Arduino_Robot_Arm_Original.ino
-└── Documented_Code/                 # [Phiên bản B] Mã nguồn chú thích tiếng Việt, chia module, tương đương hành vi 100%
+└── Documented_Code/                 # [Bản B - Cấu hình chuẩn Repo] 4 DOF / 5 Servo (D5..D9), chú thích tiếng Việt
     ├── README.md
     └── Arduino_Robot_Arm_Documented/
         ├── Arduino_Robot_Arm_Documented.ino
@@ -27,19 +29,12 @@ Thư mục này chứa toàn bộ mã nguồn điều khiển vi điều khiển
 
 ---
 
-## So sánh Hai Phiên bản Mã nguồn
+## So sánh Hai Phiên bản Mã nguồn trong Repository
 
-| Tiêu chí | A. `Original_Code` | B. `Documented_Code` |
+| Tiêu chí | A. `Original_Code` *(Lưu trữ gốc bài viết)* | B. `Documented_Code` *(Chuẩn triển khai của Repo)* |
 |---|---|---|
-| **Mục đích** | Lưu trữ nguyên bản lịch sử để đối chiếu chuẩn xác tuyệt đối | Dễ đọc, dễ học tập, bảo trì và tra cứu kỹ thuật bằng tiếng Việt |
-| **Chỉnh sửa so với gốc** | **0%** (khóa mã băm SHA-256 `6647a646...`) | Chia thành 4 tệp module, đặt hằng số cấu hình rõ ràng, tài liệu hóa từng hàm |
-| **Hành vi thời gian thực** | Chuẩn gốc của tác giả | **Giống hệt 100% chuẩn gốc** (đã chứng minh bằng 249/249 sự kiện phần cứng khớp bit-for-bit trong [`test_arduino_phase3.cpp`](../10_Validation/tests/test_arduino_phase3.cpp)) |
-| **Dung lượng trên UNO** | Flash: `8 472 B` (26%) · SRAM: `868 B` (42%) | Flash: `7 568 B` (23%) · SRAM: `856 B` (41%) |
-
----
-
-## Tài liệu Kỹ thuật Đi kèm
-
-1. **[Đặc tả Giao thức Bluetooth (`BLUETOOTH_PROTOCOL.md`)](BLUETOOTH_PROTOCOL.md):** Cấu hình `38400 8N1`, cơ chế tách chuỗi `setTimeout(1)`, bảng tập lệnh `s1..s6`, `ss`, `SAVE`, `RUN`, `PAUSE`, `RESET` và sơ đồ máy trạng thái.
-2. **[Hướng dẫn Biên dịch & Nạp (`BUILD_AND_UPLOAD_GUIDE.md`)](BUILD_AND_UPLOAD_GUIDE.md):** Quy trình an toàn nguồn 5V ngoài khi cắm USB, biên dịch bằng Arduino IDE / `arduino-cli`, và cách gửi lệnh AT (`AT+UART=38400,0,0`) đồng bộ module HC-05.
-3. **[Kiểm tra Kỹ thuật Mã nguồn (`CODE_AUDIT_AND_ISSUES.md`)](CODE_AUDIT_AND_ISSUES.md):** Phân tích đầy đủ 7 vấn đề kỹ thuật (giới hạn góc servo, tràn mảng 50 bước, phân mảnh/dính gói Bluetooth, máy trạng thái `SAVE/RUN/PAUSE/RESET`, tốc độ tay vs tự động, chuyển động tuần tự blocking, và xung khởi tạo `attach()`).
+| **Cấu hình cơ khí** | 5 DOF + 1 Gripper = **6 servo** (`D5..D10`) | **4 DOF + 1 Gripper = 5 servo** (`D5..D9`, chân `D10` trống) |
+| **Phân bổ động cơ** | `3 × MG996R + 3 × SG90` | **`3 × MG996R` (Waist, Shoulder, Elbow) + `2 × SG90` (Wrist, Gripper)** |
+| **Tập lệnh khớp BT** | `s1..s6` + `ss`, `SAVE`, `RUN`, `PAUSE`, `RESET` | **`s1..s5`** + `ss`, `SAVE`, `RUN`, `PAUSE`, `RESET` *(có cờ tùy chọn nhận cả `s6`)* |
+| **Chỉnh sửa so với gốc** | **0%** (khóa mã băm SHA-256 `6647a646...`) | Chia 4 tệp module, giữ nguyên 100% thuật toán nội suy & máy trạng thái gốc cho 5 servo |
+| **Dung lượng trên UNO** | Flash: `8 472 B` (26%) · SRAM: `868 B` (42%) | **Flash: `7 376 B` (22%) · SRAM: `749 B` (36%)** |

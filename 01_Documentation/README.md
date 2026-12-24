@@ -31,6 +31,7 @@ Thư mục này chứa toàn bộ tài liệu Việt hóa sát nghĩa từng ch�
 | **5** | [`05_So_Do_Mach_Dien.md`](05_So_Do_Mach_Dien.md) | *Arduino Robot Arm Circuit Diagram* | Sơ đồ đấu nối Arduino UNO, 6 servo, nguồn ngoài 5V, HC-05 + cầu chia áp và danh mục liên kết linh kiện |
 | **6** | [`06_Ma_Nguon_Arduino.md`](06_Ma_Nguon_Arduino.md) | *Arduino Robot Arm Code* *(phần đầu)* | Khai báo thư viện, biến/mảng bước, hàm `setup()` khởi tạo góc ban đầu và đọc `Bluetooth.readString()` |
 | **7** | [`07_Ung_Dung_Android_Va_Ma_Nguon_Hoan_Chinh.md`](07_Ung_Dung_Android_Va_Ma_Nguon_Hoan_Chinh.md) | *Control Android App + MIT App Inventor File + Complete Code* | Giao diện & khối lệnh MIT App Inventor, giải thích phần mã `startsWith`, vòng `for` điều tốc, `SAVE`, `runservo()`, `RESET` và toàn văn 314 dòng code gốc |
+| **Phụ lục 4-DOF** | [`08_Cau_Hinh_4DOF_5Servo.md`](08_Cau_Hinh_4DOF_5Servo.md) | *Repository Target Configuration (4 DOF, 5 Servos)* | **Đặc tả cấu hình chuẩn của repository (4 DOF + 1 Gripper = 5 servo: `3×MG996R + 2×SG90`, chân `D5..D9`, lệnh `s1..s5`)** đối chiếu với bản 6 servo trong bài viết gốc |
 
 ---
 

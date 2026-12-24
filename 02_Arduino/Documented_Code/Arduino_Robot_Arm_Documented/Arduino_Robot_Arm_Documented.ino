@@ -1,21 +1,22 @@
 /**
  * @file Arduino_Robot_Arm_Documented.ino
- * @brief Chương trình điều khiển Cánh tay Robot Arduino 5 bậc tự do (6 servo) qua Bluetooth.
+ * @brief Chương trình điều khiển Cánh tay Robot Arduino 4 bậc tự do (5 servo) qua Bluetooth.
  *
  * ============================================================================
  * THÔNG TIN NGUỒN GỐC & PHIÊN BẢN
  * ============================================================================
- * - Thiết kế & mã nguồn gốc: Dejan, www.HowToMechatronics.com
+ * - Thiết kế & nguyên lý gốc: Dejan, www.HowToMechatronics.com
  *   (DIY Arduino Robot Arm Smartphone Control)
- * - Phiên bản trong repository: Documented_Code v1.0 (Tài liệu hóa tiếng Việt & chia module)
- * - Cam kết kỹ thuật: Giữ nguyên 100% chức năng, sơ đồ chân, giao thức Bluetooth
- *   và hành vi thời gian thực của bản gốc (`Original_Code`).
+ * - Phiên bản chuẩn của Repository: Documented_Code v2.0 — Cấu hình 4 DOF, 5 Servo
+ *   (3 x MG996R cho Waist/Shoulder/Elbow trên D5..D7 + 2 x SG90 cho Wrist/Gripper trên D8..D9)
+ * - Bản 6 servo nguyên văn trong bài viết gốc vẫn được bảo toàn bất biến tại:
+ *   `02_Arduino/Original_Code/Arduino_Robot_Arm_Original/Arduino_Robot_Arm_Original.ino`
  *
  * ============================================================================
  * CẤU TRÚC MODULE CỦA CHƯƠNG TRÌNH
  * ============================================================================
  * 1. `Arduino_Robot_Arm_Documented.ino`: Điểm vào chương trình (`setup()`, `loop()`).
- * 2. `RobotArmConfig.h`               : Hằng số sơ đồ chân, góc khởi tạo, độ trễ tốc độ.
+ * 2. `RobotArmConfig.h`               : Hằng số sơ đồ chân D5..D9, góc khởi tạo, độ trễ tốc độ.
  * 3. `RobotArmController.h / .cpp`    : Hàm điều khiển chuyển động tay, lưu bước, chạy tự động.
  */
 

@@ -4,6 +4,17 @@ Mọi thay đổi qua từng giai đoạn (PHASE 1 → PHASE 7) và mọi khác 
 
 ---
 
+## [0.5.0] - 2026-12-24 — Chuẩn hóa Cấu hình Repository sang 4 DOF, 5 Servos (`3 × MG996R + 2 × SG90`)
+
+### Changed & Added
+- Cập nhật mô tả (Description) trên GitHub `Huan22122005/Arduino-Robot-Arm` và `README.md` sang cấu hình mục tiêu **`4 DOF, 5 servos, HC-05, MIT App Inventor`** (4 bậc tự do Waist, Shoulder, Elbow, Wrist + 1 cơ cấu kẹp Gripper = 5 servo trên các chân `D5..D9`, giải phóng chân `D10`).
+- Bảo toàn bất biến 100% mã nguồn 6 servo gốc tại `02_Arduino/Original_Code/` (SHA-256 `6647a646...`) và nội dung dịch nguyên văn `PHẦN I` của 7 chương bài viết gốc để đối chiếu.
+- Bổ sung tài liệu đặc tả [`01_Documentation/08_Cau_Hinh_4DOF_5Servo.md`](01_Documentation/08_Cau_Hinh_4DOF_5Servo.md) đối chiếu chi tiết giữa bản 6 servo trong bài viết và bản 4 DOF / 5 Servo của repository.
+- Nâng cấp `02_Arduino/Documented_Code/` lên v2.0 cho 5 servo (`D5..D9`, lệnh `s1..s5`, kèm cờ tùy chọn `WRIST_AXIS_IS_ROLL` và `ACCEPT_LEGACY_S6_FOR_GRIPPER`), giảm dung lượng trên Arduino UNO xuống `7 376 B` Flash (`22%`) và `749 B` SRAM (`36%`); cập nhật & chạy PASS toàn bộ 5 bài test C++ trong `10_Validation/tests/test_arduino_phase3.cpp`.
+- Tái tạo `04_Electronics/BOM.csv`, `BOM.xlsx` (`3 × MG996R + 2 × SG90`, 13 chi tiết in 3D, bảng tính dòng 5 servo), bản vẽ vector `Schematic_Diagram.svg/.pdf/.png` (Rev 2.0), `Wiring_Diagram.svg/.pdf/.png`, `WIRING_AND_PINOUT.md` và `POWER_SUPPLY_ANALYSIS.md` (`0.245 A` nghỉ / `0.780 A` quay nhẹ / `2.990 A` giữ tải / `7.690 A` đỉnh khởi động → khuyến nghị nguồn `5V 5A`).
+
+---
+
 ## [0.4.0] - 2026-12-23 — PHASE 6: Electrical Documentation and BOM
 
 ### Added
